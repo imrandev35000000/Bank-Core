@@ -33,7 +33,7 @@ public class Customer {
 	}
 	
 	public void setFirstName(String firstName) {
-		if (fistName == null || firstName.isBlank()) {
+		if (firstName.equals(null) || firstName.isBlank()) {
 			throw new IllegalArgumentException("Invalid first name");
 		}
 		this.firstName = firstName.trim();
@@ -57,7 +57,7 @@ public class Customer {
 	@Override
 	public String toString() {
 		return "Customer ID: " + id +
-				"\nName: " + fistName + " " + lastName +
+				"\nName: " + this.firstName + " " + lastName +
 				"\nEmail: " + email;
 	}
 	
