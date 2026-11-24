@@ -1,15 +1,18 @@
 package model;
+import java.time.LocalDate;
 import java.util.Date;
+
 public class Account {
     private static long compteur ;
     private final long Id;
     public Customer owner;
     public double balance;
-    public Date CreDate;
+    public LocalDate CreDate;
+    public boolean status;
     compteur =10;
 
 
-    public Account(long Id,Customer owner,double balance,Date CreDte){
+    public Account(long Id,Customer owner,double balance,LocalDate CreDte){
         if(Id < 0 || balance < 0 || CreDate == null || owner == null){
             throw new IllegalArgumentException("Invalid Data Account");
         }else{
@@ -31,7 +34,7 @@ public class Account {
     public double getBalance(){
         return this.balance;
     }
-    public Date getCredate(){
+    public LocalDate getCredate(){
         return this.CreDate;
     }
     public void setOwner(Customer owner){
@@ -41,7 +44,7 @@ public class Account {
         this.balance = balance;
 
     }
-    public void setCredate(Date CreDate){
+    public void setCredate(LocalDate CreDate){
         this.CreDate = CreDate;
     }
     public void diposite(long amount){
@@ -56,6 +59,23 @@ public class Account {
         }else{
             System.out.print("The amount insuffisante or invalid !");
         }
+    }
+    public void close(){
+        if (status == true){
+            status = false;
+        }
+    }
+    public void active(){
+        if (status == false){
+            status = true;
+        }
+    }
+    public void freeze(LocalDate toDate){
+  
+
+    }
+    public double applyinterest(float rate){
+        return balance - balance*(rate/100);
     }
 
 
