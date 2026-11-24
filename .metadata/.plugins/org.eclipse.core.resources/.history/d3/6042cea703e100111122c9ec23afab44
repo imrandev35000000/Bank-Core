@@ -1,0 +1,54 @@
+package model;
+
+public class Customer {
+	private Long id;
+	private String firstName;
+	private String lastName;
+	private String email;
+	
+	public Customer(long id, String firstName, String lastName,String email ) {
+		
+		
+	}
+	
+	private final Long getId() {
+		
+		
+	}
+	private String getFirstName() {
+		
+	}
+	
+	private String getLastName() {
+		
+	}
+	
+	private String getEmail() {
+		
+	}
+	
+	private void setFirstName() {
+		
+	}
+	private void setLastName() {
+		
+	}
+	
+	private void setEmail() {
+		
+	}
+	
+	private String toString() {
+		
+	}
+	
+	private boolean equals() {
+		
+	}
+	
+	private int hashCode() {
+		
+	}
+	
+
+}
