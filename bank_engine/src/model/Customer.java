@@ -1,4 +1,5 @@
 package model;
+import  java.util.Objects;
 
 public class Customer {
 	private final long id;
@@ -75,7 +76,7 @@ public class Customer {
 	
 	@Override
 	public int hashCode() {
-		return Object.hash(id);
+		return Objects.hash(id);
 	}
 	
 
