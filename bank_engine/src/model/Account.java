@@ -1,15 +1,14 @@
 package model;
 import java.time.LocalDate;
-import java.util.Date;
 
 public class Account {
-    private static long compteur ;
+    private static long compteur = 10;
     private final long Id;
     public Customer owner;
     public double balance;
     public LocalDate CreDate;
     public boolean status;
-    compteur =10;
+    public LocalDate frozenUntil;
 
 
     public Account(long Id,Customer owner,double balance,LocalDate CreDte){
@@ -68,15 +67,22 @@ public class Account {
     public void active(){
         if (status == false){
             status = true;
+            frozenUntil = null;
         }
     }
     public void freeze(LocalDate toDate){
-  
-
+        if(toDate != null || toDate.isAfter(LocalDate.now())){
+            this.frozenUntil = toDate;
+        }
+    }
+    public boolean  isActive(){
+        if(this.status == false|| this.frozenUntil == null){
+            return true;
+        }else{
+            return false;
+        }
     }
     public double applyinterest(float rate){
         return balance - balance*(rate/100);
     }
-
-
 }
