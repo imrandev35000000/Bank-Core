@@ -47,3 +47,23 @@
 2026-11-21 19:09:34.884: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-11-21 19:09:34.884: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-11-22 01:20:58.238: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-24 00:54:27.363: [INFO] CurrentProfilePath: C:\Users\pc\Documents\Projects\opensource bank\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-24 00:54:27.363: [INFO] Profiles total count: 1
+2026-11-24 00:54:27.363: [INFO] Profile: name=Profile 1 path=C:\Users\pc\Documents\Projects\opensource bank\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-22T01:20:54.000Z
+2026-11-24 00:54:27.363: [INFO] LastUsedProfileDir: C:\Users\pc\Documents\Projects\opensource bank\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-24 00:54:27.363: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\pc\Documents\Projects\opensource bank\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-22T01:20:54.000Z
+2026-11-24 00:54:27.363: [INFO] OnDoneLoading sync enabled: 0
+2026-11-24 00:54:27.363: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-24 00:54:27.363: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-24 00:54:27.363: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-24 09:17:30.626: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-25 21:42:29.155: [INFO] CurrentProfilePath: C:\Users\pc\Documents\Projects\opensource bank\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-25 21:42:29.155: [INFO] Profiles total count: 1
+2026-11-25 21:42:29.155: [INFO] Profile: name=Profile 1 path=C:\Users\pc\Documents\Projects\opensource bank\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-22T01:20:54.000Z
+2026-11-25 21:42:29.155: [INFO] LastUsedProfileDir: C:\Users\pc\Documents\Projects\opensource bank\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-25 21:42:29.155: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\pc\Documents\Projects\opensource bank\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-22T01:20:54.000Z
+2026-11-25 21:42:29.155: [INFO] OnDoneLoading sync enabled: 0
+2026-11-25 21:42:29.155: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-25 21:42:29.155: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-25 21:42:29.155: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-25 22:16:12.796: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
