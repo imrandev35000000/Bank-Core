@@ -3,19 +3,20 @@ import java.time.LocalDate;
 import java.util.Date;
 
 public class Account {
-    private static long compteur ;
+    private static long compteur =10 ;
     private final long Id;
     public Customer owner;
     public double balance;
     public LocalDate CreDate;
     public boolean status;
-    compteur =10;
 
 
-    public Account(long Id,Customer owner,double balance,LocalDate CreDte){
+
+    public Account(long Id,Customer owner,double balance,LocalDate CreDate){
         if(Id < 0 || balance < 0 || CreDate == null || owner == null){
             throw new IllegalArgumentException("Invalid Data Account");
-        }else{
+        }
+        else{
             compteur++;
             this.Id = compteur;
             this.owner = owner;
