@@ -1,83 +1,97 @@
 package model;
-import java.time.LocalDate;
-import java.util.Date;
 
-public class Account {
-    private static long compteur =10 ;
-    private final long Id;
-    public Customer owner;
-    public double balance;
-    public LocalDate CreDate;
-    public boolean status;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
+import exception.InsufficientFundsException;
+import model.enums.AccountStatus;
+import model.enums.AccountType;
 
+public abstract class Account {
+    private static long compteur = 10;
 
-    public Account(long Id,Customer owner,double balance,LocalDate CreDate){
-        if(Id < 0 || balance < 0 || CreDate == null || owner == null){
-            throw new IllegalArgumentException("Invalid Data Account");
+    private final long id;
+    private final Customer owner;
+    private BigDecimal balance;
+    private final LocalDateTime createdAt;
+    private AccountStatus status;
+
+    protected Account(Customer owner) {
+        if (owner == null) {
+            throw new IllegalArgumentException("Owner is required");
         }
-        else{
-            compteur++;
-            this.Id = compteur;
-            this.owner = owner;
-            this.balance = balance ;
-            this.CreDate = CreDate ;
 
-        }
-    }
-    public long getId(){
-        return this.Id;
-
-    }
-    public Customer getOwner(){
-        return this.owner;
-    }
-    public double getBalance(){
-        return this.balance;
-    }
-    public LocalDate getCredate(){
-        return this.CreDate;
-    }
-    public void setOwner(Customer owner){
+        compteur++;
+        this.id = compteur;
         this.owner = owner;
-    }
-    public void setBalance(double balance ){
-        this.balance = balance;
-
-    }
-    public void setCredate(LocalDate CreDate){
-        this.CreDate = CreDate;
-    }
-    public void diposite(long amount){
-        if(amount>0){
-            balance = balance +amount;
-        }
-        
-    }
-    public void  withdraw(long amount){
-        if(balance -amount >= 0){
-            balance = balance - amount;
-        }else{
-            System.out.print("The amount insuffisante or invalid !");
-        }
-    }
-    public void close(){
-        if (status == true){
-            status = false;
-        }
-    }
-    public void active(){
-        if (status == false){
-            status = true;
-        }
-    }
-    public void freeze(LocalDate toDate){
-  
-
-    }
-    public double applyinterest(float rate){
-        return balance - balance*(rate/100);
+        this.balance = BigDecimal.ZERO;
+        this.createdAt = LocalDateTime.now();
+        this.status = AccountStatus.ACTIVE;
     }
 
+    public long getId() {
+        return id;
+    }
 
+    public Customer getOwner() {
+        return owner;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public AccountStatus getStatus() {
+        return status;
+    }
+
+    public void deposit(BigDecimal amount) {
+        checkActive();
+        checkPositive(amount);
+        balance = balance.add(amount);
+    }
+
+    public void withdraw(BigDecimal amount) {
+        checkActive();
+        checkPositive(amount);
+        if (!canWithdraw(amount)) {
+            throw new InsufficientFundsException("Insufficient funds");
+        }
+        balance = balance.subtract(amount);
+    }
+
+    public void close() {
+        status = AccountStatus.CLOSED;
+    }
+
+    public void activate() {
+        status = AccountStatus.ACTIVE;
+    }
+
+    public void freeze() {
+        status = AccountStatus.FROZEN;
+    }
+
+    // Subclasses override this to change the withdrawal rule (e.g. overdraft)
+    protected boolean canWithdraw(BigDecimal amount) {
+        return balance.compareTo(amount) >= 0;
+    }
+
+    private void checkActive() {
+        if (status != AccountStatus.ACTIVE) {
+            throw new IllegalStateException("Account is not active");
+        }
+    }
+
+    private static void checkPositive(BigDecimal amount) {
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+    }
+
+    public abstract AccountType getType();
 }
