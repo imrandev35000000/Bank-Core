@@ -1,14 +1,15 @@
 package model;
 import java.time.LocalDate;
+import java.util.Date;
 
 public class Account {
-    private static long compteur = 10;
+    private static long compteur ;
     private final long Id;
     public Customer owner;
     public double balance;
     public LocalDate CreDate;
     public boolean status;
-    public LocalDate frozenUntil;
+    compteur =10;
 
 
     public Account(long Id,Customer owner,double balance,LocalDate CreDte){
@@ -23,66 +24,70 @@ public class Account {
 
         }
     }
-    public long getId(){
-        return this.Id;
 
+    public long getId() {
+        return id;
     }
-    public Customer getOwner(){
-        return this.owner;
-    }
-    public double getBalance(){
-        return this.balance;
-    }
-    public LocalDate getCredate(){
-        return this.CreDate;
-    }
-    public void setOwner(Customer owner){
-        this.owner = owner;
-    }
-    public void setBalance(double balance ){
-        this.balance = balance;
 
+    public Customer getOwner() {
+        return owner;
     }
-    public void setCredate(LocalDate CreDate){
-        this.CreDate = CreDate;
+
+    public BigDecimal getBalance() {
+        return balance;
     }
-    public void diposite(long amount){
-        if(amount>0){
-            balance = balance +amount;
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public AccountStatus getStatus() {
+        return status;
+    }
+
+    public void deposit(BigDecimal amount) {
+        checkActive();
+        checkPositive(amount);
+        balance = balance.add(amount);
+    }
+
+    public void withdraw(BigDecimal amount) {
+        checkActive();
+        checkPositive(amount);
+        if (!canWithdraw(amount)) {
+            throw new InsufficientFundsException("Insufficient funds");
         }
-        
+        balance = balance.subtract(amount);
     }
-    public void  withdraw(long amount){
-        if(balance -amount >= 0){
-            balance = balance - amount;
-        }else{
-            System.out.print("The amount insuffisante or invalid !");
-        }
+
+    public void close() {
+        status = AccountStatus.CLOSED;
     }
-    public void close(){
-        if (status == true){
-            status = false;
-        }
+
+    public void activate() {
+        status = AccountStatus.ACTIVE;
+    }
+
+    public void freeze() {
+        status = AccountStatus.FROZEN;
+    }
+
+    // Subclasses override this to change the withdrawal rule (e.g. overdraft)
+    protected boolean canWithdraw(BigDecimal amount) {
+        return balance.compareTo(amount) >= 0;
     }
     public void active(){
         if (status == false){
             status = true;
-            frozenUntil = null;
         }
     }
     public void freeze(LocalDate toDate){
-        if(toDate != null || toDate.isAfter(LocalDate.now())){
-            this.frozenUntil = toDate;
-        }
-    }
-    public boolean  isActive(){
-        if(this.status == false|| this.frozenUntil == null){
-            return true;
-        }else{
-            return false;
-        }
+  
+
     }
     public double applyinterest(float rate){
         return balance - balance*(rate/100);
     }
+
+
 }
