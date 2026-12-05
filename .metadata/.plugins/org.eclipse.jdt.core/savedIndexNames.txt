@@ -1,5 +1,0 @@
-INDEX VERSION 1.134+C:\Users\pc\Documents\Projects\opensource bank\.metadata\.plugins\org.eclipse.jdt.core
-131534022.index
-3790493182.index
-1610384749.index
-1865797976.index
