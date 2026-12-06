@@ -1,28 +1,41 @@
 package repository;
 
+import java.util.*;
+
+import exception.DuplicateCustomerException;
+import model.Customer;
+
 public class CustomerRepository {
 	
-	private final Map<Long, Customer> customers;
+	private final Map<Long, Customer> customers = new HashMap<>();
 	
-	public addCustomer(Customer) {
-		
+	public void add(Customer customer) {
+		Objects.requireNonNull(customer, "customer must not be null");
+		if (customers.containsKey(customer.getId())) {
+			throw new DuplicateCustomerException(customer.getId());
+		}
+		customers.put(customer.getId(), customer);
 	}
 	
-	public Customer findById(long id) {
-		
-		
+	public Optional<Customer> findById(long id){
+		return  Optional.ofNullable(customers.get(id));
 	}
 
-	public Customer findAll() {
-		
+	public List<Customer> findAll() {
+		return List.copyOf(customers.values());
 	}
-	
-	public void deleteCustomer(long id) {
-		
+
+	public boolean existsById(long id) {
+		return customers.containsKey(id);
 	}
-	
-	public boolean existsById(long id){
-		
-		
+
+	public boolean deleteById(long id) {
+		return customers.remove(id) != null;
 	}
+
+	public int count() {
+		return customers.size();
+	}
+
+
 }

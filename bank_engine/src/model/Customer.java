@@ -18,7 +18,7 @@ public class Customer {
 		setEmail(email);	
 	}
 	
-	public final Long getId() {
+	public final long getId() {
 		return id;
 	}
 	public String getFirstName() {
@@ -34,7 +34,7 @@ public class Customer {
 	}
 	
 	public void setFirstName(String firstName) {
-		if (firstName.equals(null) || firstName.isBlank()) {
+		if (firstName == null || firstName.isBlank()) {
 			throw new IllegalArgumentException("Invalid first name");
 		}
 		this.firstName = firstName.trim();
@@ -44,11 +44,11 @@ public class Customer {
 		if (lastName == null || lastName.isBlank()) {
 			throw new IllegalArgumentException("Invalid last name");
 		}
-		this.firstName = lastName.trim();
+		this.lastName = lastName.trim();
 	}
 	
 	public void setEmail(String email) {
-		if (email == null || email.trim().matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+		if (email == null || !email.trim().matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
 			throw new IllegalArgumentException("Invalid email");
 			
 		}
