@@ -488,6 +488,9 @@ Ces règles sont obligatoires pour le moteur bancaire initial.
 
 ## 8. Phases de développement
 
+> **Branche `functional` :** on y suit une feuille de route plus simple,
+> une fonctionnalité à la fois. Voir la [section 14](#14-feuille-de-route-de-la-branche-functional).
+
 ### Phase 1 --- Gestion des clients
 
 Implémenter :
@@ -779,3 +782,134 @@ réelles de clients.
 
 **Premier objectif :** un client peut être créé, validé, stocké,
 recherché, listé et supprimé via le repository.
+
+------------------------------------------------------------------------
+
+## 14. Feuille de route de la branche `functional`
+
+Sur la branche `functional`, on suit une stratégie plus simple que celle
+de la section 8 : d'abord une version **minimale qui fonctionne**, puis
+**une seule fonctionnalité à la fois**.
+
+Chaque phase suit la même routine :
+
+``` text
+petite modification → compiler → exécuter → commit → push
+```
+
+Après chaque push, les autres membres de l'équipe récupèrent les
+changements avec `git pull` sur la branche `functional`.
+
+### Phases terminées
+
+-   [x] **Phase 1 --- Banque minimale** : `Customer`, `Account`, `Bank`,
+    `Main` ; dépôt, retrait, virement.
+-   [x] **Phase 2 --- Comptes courants et épargne** : `Account`
+    abstraite, `CheckingAccount`, `SavingsAccount`, polymorphisme.
+
+### Partie A --- Uniquement avec les notions déjà étudiées
+
+#### Phase 3 --- Exceptions bancaires
+
+-   [ ] Terminée
+-   **Notion :** exceptions (exceptions vérifiées, `throws`,
+    héritage des exceptions)
+-   **Ajouter :** `exception/BankException` (classe parente),
+    `InsufficientFundsException`, `InvalidAmountException`,
+    `AccountNotFoundException`
+-   **Modifier :** `Account` et `Bank` lèvent ces exceptions à la place
+    de `IllegalArgumentException` ; `Main` attrape `BankException`
+-   **Terminé quand :** un seul `catch (BankException e)` traite toutes
+    les erreurs bancaires
+
+#### Phase 4 --- Intérêts du compte épargne
+
+-   [ ] Terminée
+-   **Notion :** interfaces
+-   **Ajouter :** `model/InterestBearing` avec `calculateInterest()` et
+    `addInterest()`
+-   **Modifier :** `SavingsAccount implements InterestBearing` ;
+    `Bank.addInterest(number)` refuse les comptes courants
+    (`instanceof`)
+-   **Terminé quand :** un compte épargne de 1000 MAD à 0.02 reçoit
+    20 MAD, et un compte courant est refusé
+
+#### Phase 5 --- Validation et clôture des comptes
+
+-   [ ] Terminée
+-   **Notion :** encapsulation et règles sur l'état d'un objet
+-   **Modifier :**
+    -   `Customer` refuse un nom vide et un identifiant non positif
+    -   `Account` reçoit `close()` et `isClosed()` ; un compte clôturé
+        refuse toute opération ; un compte ne peut être clôturé que si
+        son solde est 0
+    -   Un virement vérifie les deux comptes **avant** de déplacer
+        l'argent
+-   **Terminé quand :** les opérations sur un compte clôturé sont
+    refusées, et un virement échoué ne modifie rien
+
+#### Phase 6 --- Stockage générique
+
+-   [ ] Terminée
+-   **Notions :** généricité, interfaces, `HashMap`
+-   **Ajouter :** `model/Identifiable` (`getId()`) et
+    `repository/Repository<T extends Identifiable>` avec `add`,
+    `findById`, `findAll`, `remove`, `exists`
+-   **Modifier :** `Customer` et `Account` implémentent `Identifiable` ;
+    `Bank` utilise `Repository<Customer>` et `Repository<Account>` au
+    lieu de deux listes
+-   **Terminé quand :** les identifiants dupliqués sont refusés, un
+    identifiant inconnu lève `NotFoundException`, et `findAll()` renvoie
+    une copie
+
+#### Phase 7 --- Historique des transactions
+
+-   [ ] Terminée
+-   **Notions :** classe immuable, `ArrayList`
+-   **Ajouter :** `model/Transaction` (identifiant, type, montant,
+    compte source, compte destination) avec uniquement des champs
+    `final` et aucun setter
+-   **Modifier :** `Bank` enregistre une transaction **uniquement après**
+    un dépôt, un retrait, un virement ou un versement d'intérêts réussi ;
+    ajouter `getHistory(accountNumber)`
+-   **Terminé quand :** les opérations échouées n'enregistrent rien, et
+    l'historique d'un compte liste ses opérations dans l'ordre
+
+#### Phase 8 --- Gestion des clients
+
+-   [ ] Terminée
+-   **Notion :** collections (recherche et filtrage avec des boucles)
+-   **Modifier :** `Bank` reçoit `findCustomer(id)`, `getAllCustomers()`,
+    `renameCustomer(id, name)`, `getAccountsOf(customerId)` et
+    `deleteCustomer(id)` (refusé tant que le client possède des
+    comptes)
+-   **Terminé quand :** un client peut posséder plusieurs comptes, et la
+    suppression d'un client qui a des comptes est refusée
+
+#### Phase 9 --- Menu en ligne de commande
+
+-   [ ] Terminée
+-   **Notions :** `Scanner`, boucles, gestion des saisies invalides
+-   **Ajouter :** `ui/ConsoleMenu` avec des options numérotées pour
+    toutes les fonctionnalités ci-dessus
+-   **Modifier :** `Main` lance uniquement le menu ; la démonstration
+    actuelle est déplacée dans `Demo.java`
+-   **Terminé quand :** un utilisateur peut utiliser toute la banque au
+    clavier, et une saisie comme `abc` ou un choix inconnu ne fait
+    jamais planter l'application
+
+**Après la phase 9, la version complète fonctionne.** C'est le bon
+moment pour fusionner `functional` dans `main`.
+
+### Partie B --- Nouvelles notions, une petite étape à la fois
+
+| Phase | Fonctionnalité | Nouvelle notion | Terminée |
+|---|---|---|---|
+| 10 | `BigDecimal` à la place de `double` pour l'argent | Nombres décimaux exacts | ⬜ |
+| 11 | Enums pour le type de compte, le statut et le type de transaction | `enum` | ⬜ |
+| 12 | Date et heure de chaque transaction | `LocalDateTime` | ⬜ |
+| 13 | Trier et rechercher les comptes et les clients | `Comparator` | ⬜ |
+| 14 | `equals()` et `hashCode()` dans `Customer` et `Account` | Méthodes de `Object` | ⬜ |
+| 15 | Sauvegarder et charger les données après un redémarrage | Entrées/sorties de fichiers | ⬜ |
+| 16 | Tests automatisés | JUnit | ⬜ |
+| 17 | Connexion avec les rôles client et administrateur | Contrôle d'accès | ⬜ |
