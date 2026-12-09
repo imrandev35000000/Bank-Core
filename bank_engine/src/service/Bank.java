@@ -6,6 +6,9 @@ import java.util.List;
 import model.Account;
 import model.Customer;
 
+import model.CheckingAccount;
+import model.SavingsAccount;
+
 public class Bank {
 
     private List<Customer> customers = new ArrayList<>();
@@ -17,8 +20,14 @@ public class Bank {
         return customer;
     }
 
-    public Account openAccount(Customer owner) {
-        Account account = new Account(accounts.size() + 1001, owner);
+    public Account openCheckingAccount(Customer owner) {
+        Account account = new CheckingAccount(accounts.size() + 1001, owner);
+        accounts.add(account);
+        return account;
+    }
+
+    public Account openSavingsAccount(Customer owner, double interestRate) {
+        Account account = new SavingsAccount(accounts.size() + 1001, owner, interestRate);
         accounts.add(account);
         return account;
     }

@@ -9,8 +9,8 @@ public class Main {
 
         Customer ali = bank.addCustomer("Ali");
         Customer sara = bank.addCustomer("Sara");
-        Account a = bank.openAccount(ali);
-        Account b = bank.openAccount(sara);
+        Account a = bank.openCheckingAccount(ali);
+        Account b = bank.openSavingsAccount(sara, 0.02);
 
         bank.deposit(a.getNumber(), 500);
         bank.withdraw(a.getNumber(), 100);

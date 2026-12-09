@@ -1,6 +1,6 @@
 package model;
 
-public class Account {
+public abstract class Account {
 
     private int number;
     private Customer owner;
@@ -11,6 +11,8 @@ public class Account {
         this.owner = owner;
         this.balance = 0;
     }
+
+    public abstract String getType();
 
     public int getNumber() {
         return number;
@@ -43,6 +45,6 @@ public class Account {
 
     @Override
     public String toString() {
-        return "Account " + number + " (" + owner.getName() + "): " + balance + " MAD";
+        return getType() + number + " (" + owner.getName() + "): " + balance + " MAD";
     }
 }
