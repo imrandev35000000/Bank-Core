@@ -4,10 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.Account;
-import model.Customer;
-
 import model.CheckingAccount;
+import model.Customer;
 import model.SavingsAccount;
+
+import exception.AccountNotFoundException;
+import exception.BankException;
 
 public class Bank {
 
@@ -32,24 +34,24 @@ public class Bank {
         return account;
     }
 
-    public Account findAccount(int number) {
+    public Account findAccount(int number) throws AccountNotFoundException {
         for (Account account : accounts) {
             if (account.getNumber() == number) {
                 return account;
             }
         }
-        throw new IllegalArgumentException("Account " + number + " not found");
+        throw new AccountNotFoundException(number);
     }
 
-    public void deposit(int number, double amount) {
+    public void deposit(int number, double amount) throws BankException {
         findAccount(number).deposit(amount);
     }
 
-    public void withdraw(int number, double amount) {
+    public void withdraw(int number, double amount) throws BankException{
         findAccount(number).withdraw(amount);
     }
 
-    public void transfer(int from, int to, double amount) {
+    public void transfer(int from, int to, double amount) throws BankException{
         Account source = findAccount(from);
         Account destination = findAccount(to);
         source.withdraw(amount);

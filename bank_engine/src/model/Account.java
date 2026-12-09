@@ -1,5 +1,10 @@
 package model;
 
+
+
+import exception.InsufficientFundsException;
+import exception.InvalidAmountException;
+
 public abstract class Account {
 
     private int number;
@@ -26,25 +31,25 @@ public abstract class Account {
         return balance;
     }
 
-    public void deposit(double amount) {
+    public void deposit(double amount) throws InvalidAmountException {
         if (amount <= 0) {
-            throw new IllegalArgumentException("Amount must be positive");
+            throw new InvalidAmountException(amount);
         }
         balance = balance + amount;
     }
 
-    public void withdraw(double amount) {
+    public void withdraw(double amount) throws InvalidAmountException, InsufficientFundsException {
         if (amount <= 0) {
-            throw new IllegalArgumentException("Amount must be positive");
+            throw new InvalidAmountException(amount);
         }
         if (amount > balance) {
-            throw new IllegalArgumentException("Not enough money");
+            throw new InsufficientFundsException(number, balance, amount);
         }
         balance = balance - amount;
     }
 
     @Override
     public String toString() {
-        return getType() + number + " (" + owner.getName() + "): " + balance + " MAD";
+        return getType()+ " " + number + " (" + owner.getName() + "): " + balance + " MAD";
     }
 }
