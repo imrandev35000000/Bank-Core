@@ -1,6 +1,8 @@
 package model;
 
-public class SavingsAccount extends Account {
+import exception.BankException;
+
+public class SavingsAccount extends Account implements InterestBearing {
 
     private double interestRate;
 
@@ -16,6 +18,20 @@ public class SavingsAccount extends Account {
     @Override
     public String getType() {
         return "Savings";
+    }
+
+    @Override
+    public double calculateInterest() {
+        return getBalance() * interestRate;
+    }
+
+    @Override
+    public void addInterest() throws BankException {
+        double interest = calculateInterest();
+
+        if (interest > 0) {
+            deposit(interest);
+        }
     }
 
     @Override

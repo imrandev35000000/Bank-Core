@@ -7,6 +7,7 @@ import model.Account;
 import model.CheckingAccount;
 import model.Customer;
 import model.SavingsAccount;
+import model.InterestBearing;
 
 import exception.AccountNotFoundException;
 import exception.BankException;
@@ -56,6 +57,15 @@ public class Bank {
         Account destination = findAccount(to);
         source.withdraw(amount);
         destination.deposit(amount);
+    }
+
+    public void addInterest(int number) throws BankException{
+        Account account = findAccount(number);
+        if (!(account instanceof InterestBearing)) {
+            throw new BankException("Account " + number+ " does not earn interest" );
+        }
+        InterestBearing interestAccount = (InterestBearing) account;
+        interestAccount.addInterest();
     }
 
     public List<Account> getAccounts() {

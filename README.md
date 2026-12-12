@@ -811,7 +811,7 @@ changements avec `git pull` sur la branche `functional`.
 
 #### Phase 3 --- Exceptions bancaires
 
--   [ ] Terminée
+-   [x] Terminée
 -   **Notion :** exceptions (exceptions vérifiées, `throws`,
     héritage des exceptions)
 -   **Ajouter :** `exception/BankException` (classe parente),
@@ -824,7 +824,7 @@ changements avec `git pull` sur la branche `functional`.
 
 #### Phase 4 --- Intérêts du compte épargne
 
--   [ ] Terminée
+-   [x] Terminée
 -   **Notion :** interfaces
 -   **Ajouter :** `model/InterestBearing` avec `calculateInterest()` et
     `addInterest()`
