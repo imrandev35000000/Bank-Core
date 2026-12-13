@@ -12,12 +12,15 @@ import model.InterestBearing;
 import exception.AccountNotFoundException;
 import exception.BankException;
 
+import exception.AccountClosedException;
+import exception.InvalidDataException;
+
 public class Bank {
 
     private List<Customer> customers = new ArrayList<>();
     private List<Account> accounts = new ArrayList<>();
 
-    public Customer addCustomer(String name) {
+    public Customer addCustomer(String name) throws InvalidDataException {
         Customer customer = new Customer(customers.size() + 1, name);
         customers.add(customer);
         return customer;
@@ -53,11 +56,24 @@ public class Bank {
     }
 
     public void transfer(int from, int to, double amount) throws BankException{
+        if (from == to) {
+            throw new BankException("cannot transfer to the same account");
+        }
         Account source = findAccount(from);
         Account destination = findAccount(to);
+
+        if (destination.isClosed()) {
+            throw new AccountClosedException(to);
+        }
         source.withdraw(amount);
         destination.deposit(amount);
     }
+
+    public void closeAccount(int number) throws BankException {
+        findAccount(number).close();
+    }
+
+
 
     public void addInterest(int number) throws BankException{
         Account account = findAccount(number);
