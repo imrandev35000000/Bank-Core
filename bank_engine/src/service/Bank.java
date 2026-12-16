@@ -60,12 +60,14 @@ public class Bank {
     }
 
     public Account openCheckingAccount(Customer owner) throws BankException{
+        findCustomer(owner.getId());
         Account account = new CheckingAccount(accounts.size() + 1001, owner);
         accounts.add(account);
         return account;
     }
 
     public Account openSavingsAccount(Customer owner, double interestRate) throws BankException {
+        findCustomer(owner.getId());
         Account account = new SavingsAccount(accounts.size() + 1001, owner, interestRate);
         accounts.add(account);
         return account;

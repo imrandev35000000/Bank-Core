@@ -877,7 +877,7 @@ changements avec `git pull` sur la branche `functional`.
 
 #### Phase 8 --- Gestion des clients
 
--   [ ] Terminée
+-   [x] Terminée
 -   **Notion :** collections (recherche et filtrage avec des boucles)
 -   **Modifier :** `Bank` reçoit `findCustomer(id)`, `getAllCustomers()`,
     `renameCustomer(id, name)`, `getAccountsOf(customerId)` et
