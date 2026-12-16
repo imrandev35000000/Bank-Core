@@ -836,7 +836,7 @@ changements avec `git pull` sur la branche `functional`.
 
 #### Phase 5 --- Validation et clôture des comptes
 
--   [ ] Terminée
+-   [x] Terminée
 -   **Notion :** encapsulation et règles sur l'état d'un objet
 -   **Modifier :**
     -   `Customer` refuse un nom vide et un identifiant non positif
@@ -850,7 +850,7 @@ changements avec `git pull` sur la branche `functional`.
 
 #### Phase 6 --- Stockage générique
 
--   [ ] Terminée
+-   [x] Terminée
 -   **Notions :** généricité, interfaces, `HashMap`
 -   **Ajouter :** `model/Identifiable` (`getId()`) et
     `repository/Repository<T extends Identifiable>` avec `add`,

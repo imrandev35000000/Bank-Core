@@ -1,67 +1,56 @@
-import java.util.List;
-
 import exception.BankException;
 import model.Account;
-import model.CheckingAccount;
 import model.Customer;
-import model.SavingsAccount;
-import repository.Repository;
+import model.Transaction;
 import service.Bank;
 
 public class Main {
 
     public static void main(String[] args) throws BankException {
-        // 1. One generic class, used with two different types
-        Repository<Customer> customers = new Repository<>("Customer");
-        Repository<Account> accounts = new Repository<>("Account");
-
-        Customer ali = new Customer(1, "Ali");
-        Customer sara = new Customer(2, "Sara");
-        customers.add(ali);
-        customers.add(sara);
-        accounts.add(new CheckingAccount(1001, ali));
-        accounts.add(new SavingsAccount(1002, sara, 0.02));
-
-        System.out.println("Found: " + customers.findById(2));
-        System.out.println("Found: " + accounts.findById(1002));
-
-        // 2. Duplicate ids are refused
-        try {
-            customers.add(new Customer(1, "Someone else"));
-        } catch (BankException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-
-        // 3. Unknown ids throw NotFoundException
-        try {
-            accounts.findById(9999);
-        } catch (BankException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-
-        // 4. findAll() returns a copy: clearing it does not empty the repository
-        List<Account> copy = accounts.findAll();
-        copy.clear();
-        System.out.println("Accounts still stored: " + accounts.size());
-
-        // 5. remove() and exists()
-        customers.remove(2);
-        System.out.println("Customer 2 exists? " + customers.exists(2));
-
-        // 6. Bank uses Repository inside, and works exactly as before
         Bank bank = new Bank();
-        Customer omar = bank.addCustomer("Omar");
-        Account a = bank.openCheckingAccount(omar);
-        Account b = bank.openSavingsAccount(omar, 0.02);
-        bank.deposit(a.getNumber(), 300);
-        bank.transfer(a.getNumber(), b.getNumber(), 100);
+        Customer ali = bank.addCustomer("Ali");
+        Customer sara = bank.addCustomer("Sara");
+        Account a = bank.openCheckingAccount(ali);
+        Account b = bank.openSavingsAccount(sara, 0.02);
+
+        // 1. Successful operations are recorded
+        bank.deposit(a.getNumber(), 500);
+        bank.withdraw(a.getNumber(), 100);
+        bank.transfer(a.getNumber(), b.getNumber(), 200);
+        bank.addInterest(b.getNumber());
+
+        // 2. Failed operations are NOT recorded
+        try {
+            bank.withdraw(a.getNumber(), 9999);
+        } catch (BankException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        try {
+            bank.deposit(a.getNumber(), -50);
+        } catch (BankException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        try {
+            bank.transfer(a.getNumber(), 9999, 10);
+        } catch (BankException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        // 3. History of each account
+        System.out.println("History of " + a.getNumber() + ":");
+        for (Transaction transaction : bank.getHistory(a.getNumber())) {
+            System.out.println("  " + transaction);
+        }
+        System.out.println("History of " + b.getNumber() + ":");
+        for (Transaction transaction : bank.getHistory(b.getNumber())) {
+            System.out.println("  " + transaction);
+        }
+
+        // 4. 4 operations succeeded, 3 failed: only 4 are recorded
+        System.out.println("Total transactions: " + bank.getAllTransactions().size());
+
         for (Account account : bank.getAccounts()) {
             System.out.println(account);
-        }
-        try {
-            bank.deposit(9999, 50);
-        } catch (BankException e) {
-            System.out.println("Error: " + e.getMessage());
         }
     }
 }
