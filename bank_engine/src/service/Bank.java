@@ -19,11 +19,44 @@ public class Bank {
     private Repository<Customer> customers = new Repository<>("Customer");
     private Repository<Account> accounts = new Repository<>("Account");
     private List<Transaction> transactions = new ArrayList<>();
+    private int nextCustomerId = 1;
 
     public Customer addCustomer(String name) throws BankException {
-        Customer customer = new Customer(customers.size() + 1, name);
+        Customer customer = new Customer(nextCustomerId, name);
         customers.add(customer);
+        nextCustomerId++;
         return customer;
+    }
+
+    public Customer findCustomer(int id) throws NotFoundException {
+        return customers.findById(id);
+    }
+
+    public List<Customer> getAllCustomers() {
+        return customers.findAll();
+    }
+
+    public void renameCustomer(int id, String newName) throws BankException {
+        findCustomer(id).setName(newName);
+    }
+
+    public List<Account> getAccountsOf(int customerId) throws NotFoundException {
+        findCustomer(customerId);
+        List<Account> result = new ArrayList<>();
+        for (Account account : accounts.findAll()) {
+            if (account.getOwner().getId() == customerId) {
+                result.add(account);
+            }
+        }
+        return result;
+    }
+
+    public void deleteCustomer(int id) throws BankException {
+        List<Account> owned = getAccountsOf(id);
+        if (!owned.isEmpty()) {
+            throw new BankException("Customer " + id + " still has " + owned.size() + " account(s)");
+        }
+        customers.remove(id);
     }
 
     public Account openCheckingAccount(Customer owner) throws BankException{
@@ -49,7 +82,7 @@ public class Bank {
 
     public void withdraw(int number, double amount) throws BankException{
         findAccount(number).withdraw(amount);
-        record("WITHDRAWAL", amount, 0, number);                       
+        record("WITHDRAWAL", amount, number, 0);                       
     }
 
     public void transfer(int from, int to, double amount) throws BankException{

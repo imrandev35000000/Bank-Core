@@ -1,7 +1,6 @@
 import exception.BankException;
 import model.Account;
 import model.Customer;
-import model.Transaction;
 import service.Bank;
 
 public class Main {
@@ -9,48 +8,59 @@ public class Main {
     public static void main(String[] args) throws BankException {
         Bank bank = new Bank();
         Customer ali = bank.addCustomer("Ali");
+        Customer omar = bank.addCustomer("Omar");
         Customer sara = bank.addCustomer("Sara");
-        Account a = bank.openCheckingAccount(ali);
-        Account b = bank.openSavingsAccount(sara, 0.02);
 
-        // 1. Successful operations are recorded
-        bank.deposit(a.getNumber(), 500);
-        bank.withdraw(a.getNumber(), 100);
-        bank.transfer(a.getNumber(), b.getNumber(), 200);
-        bank.addInterest(b.getNumber());
+        // 1. One customer can own several accounts
+        bank.openCheckingAccount(ali);
+        bank.openSavingsAccount(ali, 0.02);
+        bank.openCheckingAccount(sara);
 
-        // 2. Failed operations are NOT recorded
+        System.out.println("All customers:");
+        for (Customer customer : bank.getAllCustomers()) {
+            System.out.println("  " + customer);
+        }
+
+        System.out.println("Accounts of " + ali.getName() + ":");
+        for (Account account : bank.getAccountsOf(ali.getId())) {
+            System.out.println("  " + account);
+        }
+
+        // 2. Rename
+        bank.renameCustomer(sara.getId(), "Sara Benali");
+        System.out.println("Renamed: " + bank.findCustomer(sara.getId()));
         try {
-            bank.withdraw(a.getNumber(), 9999);
+            bank.renameCustomer(sara.getId(), "   ");
+        } catch (BankException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        // 3. Delete
+        try {
+            bank.deleteCustomer(ali.getId());
+        } catch (BankException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        bank.deleteCustomer(omar.getId());
+        System.out.println("Omar deleted");
+        try {
+            bank.findCustomer(omar.getId());
         } catch (BankException e) {
             System.out.println("Error: " + e.getMessage());
         }
         try {
-            bank.deposit(a.getNumber(), -50);
-        } catch (BankException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-        try {
-            bank.transfer(a.getNumber(), 9999, 10);
+            bank.openCheckingAccount(omar);
         } catch (BankException e) {
             System.out.println("Error: " + e.getMessage());
         }
 
-        // 3. History of each account
-        System.out.println("History of " + a.getNumber() + ":");
-        for (Transaction transaction : bank.getHistory(a.getNumber())) {
-            System.out.println("  " + transaction);
-        }
-        System.out.println("History of " + b.getNumber() + ":");
-        for (Transaction transaction : bank.getHistory(b.getNumber())) {
-            System.out.println("  " + transaction);
-        }
+        // 4. A new customer gets a new id, never a reused one
+        Customer youssef = bank.addCustomer("Youssef");
+        System.out.println("New: " + youssef);
 
-        // 4. 4 operations succeeded, 3 failed: only 4 are recorded
-        System.out.println("Total transactions: " + bank.getAllTransactions().size());
-
-        for (Account account : bank.getAccounts()) {
-            System.out.println(account);
+        System.out.println("All customers:");
+        for (Customer customer : bank.getAllCustomers()) {
+            System.out.println("  " + customer);
         }
     }
 }

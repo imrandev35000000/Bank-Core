@@ -864,7 +864,7 @@ changements avec `git pull` sur la branche `functional`.
 
 #### Phase 7 --- Historique des transactions
 
--   [ ] Terminée
+-   [x] Terminée
 -   **Notions :** classe immuable, `ArrayList`
 -   **Ajouter :** `model/Transaction` (identifiant, type, montant,
     compte source, compte destination) avec uniquement des champs

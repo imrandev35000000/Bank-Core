@@ -8,14 +8,11 @@ public class Customer implements Identifiable {
     private String name;
 
     public Customer(int id, String name) throws InvalidDataException {
-        if (id<=0) {
+        if (id <= 0) {
             throw new InvalidDataException("customer id must be positive");
         }
-        if (name==null || name.isBlank()) {
-            throw new InvalidDataException("Customer name is required");
-        }
         this.id = id;
-        this.name = name.trim();
+        setName(name);
     }
 
     @Override
@@ -25,6 +22,13 @@ public class Customer implements Identifiable {
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) throws InvalidDataException {
+        if (name == null || name.isBlank()) {
+            throw new InvalidDataException("Customer name is required");
+        }
+        this.name = name.trim();
     }
 
     @Override
