@@ -1,6 +1,5 @@
 package service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import model.Account;
@@ -8,43 +7,36 @@ import model.CheckingAccount;
 import model.Customer;
 import model.SavingsAccount;
 import model.InterestBearing;
-
-import exception.AccountNotFoundException;
-import exception.BankException;
-
+import repository.Repository;
 import exception.AccountClosedException;
-import exception.InvalidDataException;
+import exception.BankException;
+import exception.NotFoundException;
 
 public class Bank {
 
-    private List<Customer> customers = new ArrayList<>();
-    private List<Account> accounts = new ArrayList<>();
+    private Repository<Customer> customers = new Repository<>("Customer");
+    private Repository<Account> accounts = new Repository<>("Account");
 
-    public Customer addCustomer(String name) throws InvalidDataException {
+    public Customer addCustomer(String name) throws BankException {
         Customer customer = new Customer(customers.size() + 1, name);
         customers.add(customer);
         return customer;
     }
 
-    public Account openCheckingAccount(Customer owner) {
+    public Account openCheckingAccount(Customer owner) throws BankException{
         Account account = new CheckingAccount(accounts.size() + 1001, owner);
         accounts.add(account);
         return account;
     }
 
-    public Account openSavingsAccount(Customer owner, double interestRate) {
+    public Account openSavingsAccount(Customer owner, double interestRate) throws BankException {
         Account account = new SavingsAccount(accounts.size() + 1001, owner, interestRate);
         accounts.add(account);
         return account;
     }
 
-    public Account findAccount(int number) throws AccountNotFoundException {
-        for (Account account : accounts) {
-            if (account.getNumber() == number) {
-                return account;
-            }
-        }
-        throw new AccountNotFoundException(number);
+    public Account findAccount(int number) throws NotFoundException {
+        return accounts.findById(number);
     }
 
     public void deposit(int number, double amount) throws BankException {
@@ -85,6 +77,6 @@ public class Bank {
     }
 
     public List<Account> getAccounts() {
-        return accounts;
+        return accounts.findAll();
     }
 }

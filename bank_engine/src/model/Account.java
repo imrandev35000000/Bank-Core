@@ -8,7 +8,7 @@ import exception.InsufficientFundsException;
 import exception.InvalidAmountException;
 
 
-public abstract class Account {
+public abstract class Account implements Identifiable {
 
     private int number;
     private Customer owner;
@@ -77,9 +77,14 @@ public abstract class Account {
     public String toString() {
         String text = getType()+ " " + number + " (" + owner.getName() + "): " + balance + " MAD";
         if (closed) {
-            text = text + "[CLOSED]";
+            text = text + " [CLOSED]";
 
         }
         return text;
+    }
+
+    @Override
+    public int getId(){
+        return number;
     }
 }

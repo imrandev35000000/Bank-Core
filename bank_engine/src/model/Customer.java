@@ -2,7 +2,7 @@ package model;
 
 import exception.InvalidDataException;
 
-public class Customer {
+public class Customer implements Identifiable {
 
     private int id;
     private String name;
@@ -18,6 +18,7 @@ public class Customer {
         this.name = name.trim();
     }
 
+    @Override
     public int getId() {
         return id;
     }
@@ -30,4 +31,7 @@ public class Customer {
     public String toString() {
         return "Customer " + id + ": " + name;
     }
+
+
+    
 }
