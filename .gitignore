@@ -1,0 +1,23 @@
+# Eclipse workspace (per machine, never commit)
+.metadata/
+
+# Compiled output
+bin/
+out/
+*.class
+
+# Files the VS Code Java extension generates at the repo root
+/.project
+/.classpath
+/.settings/
+
+# Data files written by the app (Phase 6)
+data/
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
+.vscode/
+# Files written by the app
+transaction.txt
+*.db

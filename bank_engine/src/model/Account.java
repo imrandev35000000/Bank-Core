@@ -1,97 +1,90 @@
 package model;
 
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
+
+import exception.AccountClosedException;
+import exception.BankException;
 import exception.InsufficientFundsException;
-import model.enums.AccountStatus;
-import model.enums.AccountType;
+import exception.InvalidAmountException;
 
-public abstract class Account {
-    private static long compteur = 10;
 
-    private final long id;
-    private final Customer owner;
-    private BigDecimal balance;
-    private final LocalDateTime createdAt;
-    private AccountStatus status;
+public abstract class Account implements Identifiable {
 
-    protected Account(Customer owner) {
-        if (owner == null) {
-            throw new IllegalArgumentException("Owner is required");
-        }
+    private int number;
+    private Customer owner;
+    private double balance;
+    private boolean closed;
 
-        compteur++;
-        this.id = compteur;
+    public Account(int number, Customer owner) {
+        this.number = number;
         this.owner = owner;
-        this.balance = BigDecimal.ZERO;
-        this.createdAt = LocalDateTime.now();
-        this.status = AccountStatus.ACTIVE;
+        this.balance = 0;
+        this.closed = false;
     }
 
-    public long getId() {
-        return id;
+    public abstract String getType();
+
+    public int getNumber() {
+        return number;
     }
 
     public Customer getOwner() {
         return owner;
     }
 
-    public BigDecimal getBalance() {
+    public double getBalance() {
         return balance;
     }
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
+    public  boolean isClosed(){
+        return closed;
     }
 
-    public AccountStatus getStatus() {
-        return status;
-    }
-
-    public void deposit(BigDecimal amount) {
-        checkActive();
-        checkPositive(amount);
-        balance = balance.add(amount);
-    }
-
-    public void withdraw(BigDecimal amount) {
-        checkActive();
-        checkPositive(amount);
-        if (!canWithdraw(amount)) {
-            throw new InsufficientFundsException("Insufficient funds");
+    public void deposit(double amount) throws InvalidAmountException, AccountClosedException {
+        checkOpen();
+        if (amount <= 0) {
+            throw new InvalidAmountException(amount);
         }
-        balance = balance.subtract(amount);
+        balance = balance + amount;
     }
 
-    public void close() {
-        status = AccountStatus.CLOSED;
+    public void withdraw(double amount) throws InvalidAmountException, InsufficientFundsException, AccountClosedException {
+        checkOpen();
+        if (amount <= 0) {
+            throw new InvalidAmountException(amount);
+        }
+        if (amount > balance) {
+            throw new InsufficientFundsException(number, balance, amount);
+        }
+        balance = balance - amount;
     }
 
-    public void activate() {
-        status = AccountStatus.ACTIVE;
+    public void close() throws BankException{
+        checkOpen();
+        if (balance != 0) {
+            throw new BankException("Account " + number + " must be empty before closing (balance: " + balance + " MAD)");
+        }
+        closed = true;
     }
 
-    public void freeze() {
-        status = AccountStatus.FROZEN;
-    }
-
-    // Subclasses override this to change the withdrawal rule (e.g. overdraft)
-    protected boolean canWithdraw(BigDecimal amount) {
-        return balance.compareTo(amount) >= 0;
-    }
-
-    private void checkActive() {
-        if (status != AccountStatus.ACTIVE) {
-            throw new IllegalStateException("Account is not active");
+    private void checkOpen() throws AccountClosedException{
+        if (closed) {
+            throw new AccountClosedException(number);
         }
     }
 
-    private static void checkPositive(BigDecimal amount) {
-        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Amount must be positive");
+    @Override
+    public String toString() {
+        String text = getType()+ " " + number + " (" + owner.getName() + "): " + balance + " MAD";
+        if (closed) {
+            text = text + " [CLOSED]";
+
         }
+        return text;
     }
 
-    public abstract AccountType getType();
+    @Override
+    public int getId(){
+        return number;
+    }
 }
