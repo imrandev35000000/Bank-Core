@@ -18,3 +18,6 @@ data/
 Thumbs.db
 .DS_Store
 .vscode/
+# Files written by the app
+transaction.txt
+*.db

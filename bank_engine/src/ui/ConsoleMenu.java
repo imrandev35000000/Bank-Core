@@ -1,12 +1,16 @@
 package ui;
 
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
+
+import javafx.application.Application;
 
 import exception.BankException;
 import model.Account;
 import model.Customer;
-import model.Transaction;
+import repository.BankDatabase;
 import service.Bank;
 
 public class ConsoleMenu {
@@ -38,23 +42,18 @@ public class ConsoleMenu {
 
     private void printMenu(){
         System.out.println();
-        System.out.println("--- Customers ---");
         System.out.println(" 1. Add customer");
         System.out.println(" 2. List customers");
-        System.out.println(" 3. Rename customer");
-        System.out.println(" 4. Delete customer");
-        System.out.println("--- Accounts ---");
-        System.out.println(" 5. Open checking account");
-        System.out.println(" 6. Open savings account");
-        System.out.println(" 7. List all accounts");
-        System.out.println(" 8. List accounts of a customer");
-        System.out.println(" 9. Close account");
-        System.out.println("--- Operations ---");
-        System.out.println("10. Deposit");
-        System.out.println("11. Withdraw");
-        System.out.println("12. Transfer");
-        System.out.println("13. Add interest");
-        System.out.println("14. Account history");
+        System.out.println(" 3. Open checking account");
+        System.out.println(" 4. Open savings account");
+        System.out.println(" 5. List accounts");
+        System.out.println(" 6. Deposit");
+        System.out.println(" 7. Withdraw");
+        System.out.println(" 8. Transfer");
+        System.out.println(" 9. Add interest");
+        System.out.println("10. Save transactions in a file");
+        System.out.println("11. Save everything in the database");
+        System.out.println("12. Open the graphical interface");
         System.out.println(" 0. Exit");
     }
 
@@ -62,18 +61,16 @@ public class ConsoleMenu {
         switch (choice) {
             case 1 -> addCustomer();
             case 2 -> listCustomers();
-            case 3 -> renameCustomer();
-            case 4 -> deleteCustomer();
-            case 5 -> openCheckingAccount();
-            case 6 -> openSavingsAccount();
-            case 7 -> listAccounts();
-            case 8 -> listAccountsOfCustomer();
-            case 9 -> closeAccount();
-            case 10 -> deposit();
-            case 11 -> withdraw();
-            case 12 -> transfer();
-            case 13 -> addInterest();
-            case 14 -> showHistory();
+            case 3 -> openCheckingAccount();
+            case 4 -> openSavingsAccount();
+            case 5 -> listAccounts();
+            case 6 -> deposit();
+            case 7 -> withdraw();
+            case 8 -> transfer();
+            case 9 -> addInterest();
+            case 10 -> saveTransactions();
+            case 11 -> saveInDatabase();
+            case 12 -> openGraphicalInterface();
             default -> System.out.println("Unknown choice: " + choice);
         }
     }
@@ -93,19 +90,6 @@ public class ConsoleMenu {
         for (Customer customer : customers) {
             System.out.println(customer);
         }
-    }
-
-    private void renameCustomer() throws BankException {
-        int id = readInt("Customer id: ");
-        String name = readText("New name: ");
-        bank.renameCustomer(id, name);
-        System.out.println("Renamed: " + bank.findCustomer(id));
-    }
-
-    private void deleteCustomer() throws BankException {
-        int id = readInt("Customer id: ");
-        bank.deleteCustomer(id);
-        System.out.println("Customer " + id + " deleted.");
     }
 
     private void openCheckingAccount() throws BankException {
@@ -131,23 +115,6 @@ public class ConsoleMenu {
         for (Account account : accounts) {
             System.out.println(account);
         }
-    }
-
-    private void listAccountsOfCustomer() throws BankException {
-        int id = readInt("Customer id: ");
-        List<Account> accounts = bank.getAccountsOf(id);
-        if (accounts.isEmpty()) {
-            System.out.println("This customer has no accounts.");
-        }
-        for (Account account : accounts) {
-            System.out.println(account);
-        }
-    }
-
-    private void closeAccount() throws BankException {
-        int number = readInt("Account number: ");
-        bank.closeAccount(number);
-        System.out.println("Account " + number + " closed.");
     }
 
     private void deposit() throws BankException {
@@ -180,14 +147,38 @@ public class ConsoleMenu {
         System.out.println("Done: " + bank.findAccount(number));
     }
 
-    private void showHistory() throws BankException {
-        int number = readInt("Account number: ");
-        List<Transaction> history = bank.getHistory(number);
-        if (history.isEmpty()) {
-            System.out.println("No transactions yet.");
+    private void saveTransactions() {
+        String fileName = readText("File name (example transactions.txt): ");
+        try {
+            bank.saveTransactionsToFile(fileName);
+            System.out.println("Saved " + bank.getAllTransactions().size() + " transaction(s) in " + fileName);
+        } catch (IOException e) {
+            System.out.println("Error: cannot write the file (" + e.getMessage() + ")");
         }
-        for (Transaction transaction : history) {
-            System.out.println(transaction);
+    }
+
+    private void saveInDatabase() {
+        String databaseName = "java_bank";
+        String user = "java_bank_admin";
+        String password = "java_bank_admin_password";
+        BankDatabase database = new BankDatabase(databaseName, user, password);
+        try {
+            database.saveAll(bank.getAllCustomers(), bank.getAccounts(), bank.getAllTransactions());
+            System.out.println("Saved " + bank.getAllCustomers().size() + " customer(s), "
+                    + bank.getAccounts().size() + " account(s) and "
+                    + bank.getAllTransactions().size() + " transaction(s) in the database " + databaseName);
+        } catch (SQLException e) {
+            System.out.println("Error: cannot save in the database (" + e.getMessage() + ")");
+        }
+    }
+
+    private void openGraphicalInterface() {
+        System.out.println("Opening the window... close it to come back to this menu.");
+        BankApp.setBank(bank);
+        try {
+            Application.launch(BankApp.class);
+        } catch (IllegalStateException e) {
+            System.out.println("The window can only be opened once per run. Restart the program to open it again.");
         }
     }
 

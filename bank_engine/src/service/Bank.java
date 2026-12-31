@@ -1,5 +1,7 @@
 package service;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -145,5 +147,15 @@ public class Bank {
 
     public List<Transaction> getAllTransactions(){
         return new ArrayList<>(transactions);
+    }
+
+    public void saveTransactionsToFile(String fileName) throws IOException {
+        FileWriter writer = new FileWriter(fileName);
+        writer.write("=== All transactions ===\n");
+        for (Transaction transaction : transactions) {
+            writer.write(transaction.toString() + "\n");
+        }
+        writer.write("Total: " + transactions.size() + " transaction(s)\n");
+        writer.close();
     }
 }
